@@ -20,8 +20,6 @@
 }
 html{scroll-behavior:smooth;}
 body{background:var(--cream3);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.7;overflow-x:hidden;}
-
-/* SCROLLBAR */
 ::-webkit-scrollbar{width:4px;}
 ::-webkit-scrollbar-track{background:var(--cream);}
 ::-webkit-scrollbar-thumb{background:var(--ink);}
@@ -51,7 +49,7 @@ nav.scrolled{background:rgba(245,240,232,0.96);backdrop-filter:blur(8px);border-
 .hero-divider{display:flex;align-items:center;gap:16px;margin-bottom:28px;}
 .hero-divider-line{flex:1;height:1px;background:rgba(26,26,26,0.15);}
 .hero-divider svg{width:20px;height:20px;opacity:0.3;}
-.hero-desc{font-size:15px;color:var(--ink-light);line-height:1.9;margin-bottom:40px;max-width:440px;font-family:'Cormorant Garamond',serif;font-size:18px;}
+.hero-desc{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--ink-light);line-height:1.9;margin-bottom:40px;max-width:440px;}
 .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
 .btn-dark{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);padding:15px 32px;font-size:11px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;font-family:'Inter',sans-serif;transition:all 0.3s;}
 .btn-dark:hover{background:var(--ink2);transform:translateY(-2px);}
@@ -63,15 +61,12 @@ nav.scrolled{background:rgba(245,240,232,0.96);backdrop-filter:blur(8px);border-
 .hero-photo-badge{position:absolute;bottom:-20px;left:-20px;background:var(--ink);color:var(--cream);padding:20px 24px;min-width:160px;}
 .hero-photo-badge p{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-family:'Inter',sans-serif;color:rgba(245,240,232,0.6);margin-bottom:4px;}
 .hero-photo-badge strong{font-family:'Playfair Display',serif;font-size:17px;font-weight:400;}
-.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;z-index:2;}
 .hero-scroll span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ink-light);font-family:'Inter',sans-serif;}
 .scroll-line{width:1px;height:40px;background:var(--ink);animation:scrollAnim 1.5s ease-in-out infinite;}
 @keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
 
-/* LAUREL SVG decorativo */
-.laurel{opacity:0.06;position:absolute;pointer-events:none;}
-
-/* SECCIONES */
+/* SECTIONS */
 section{padding:100px 6%;}
 .section-header{margin-bottom:60px;}
 .section-header.center{text-align:center;}
@@ -82,14 +77,14 @@ section{padding:100px 6%;}
 .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:400;line-height:1.2;color:var(--ink);}
 .section-title em{font-style:italic;}
 
-/* SOBRE MÍ */
+/* ABOUT */
 .about{background:var(--ink);color:var(--cream);}
 .about .section-eyebrow span{color:var(--gold2);}
 .about .section-eyebrow-line{background:var(--gold2);}
 .about .section-title{color:var(--cream);}
 .about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:center;}
 .about-quote{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,2.5vw,2rem);font-style:italic;font-weight:400;line-height:1.5;color:var(--cream2);border-left:2px solid var(--gold2);padding-left:28px;margin-bottom:36px;}
-.about-text p{color:rgba(245,240,232,0.7);font-size:15px;margin-bottom:16px;font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.8;}
+.about-text{color:rgba(245,240,232,0.7);font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.8;margin-bottom:16px;}
 .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08);margin-top:48px;}
 .stat{background:var(--ink);padding:28px 20px;text-align:center;}
 .stat-num{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--gold2);display:block;line-height:1;}
@@ -114,7 +109,7 @@ section{padding:100px 6%;}
 /* SERVICIOS */
 .servicios{background:var(--cream2);}
 .servicios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-.serv-card{background:var(--cream3);padding:40px 32px;border-bottom:2px solid transparent;transition:all 0.35s;position:relative;}
+.serv-card{background:var(--cream3);padding:40px 32px;border-bottom:2px solid transparent;transition:all 0.35s;}
 .serv-card:hover{border-bottom-color:var(--ink);transform:translateY(-4px);}
 .serv-num{font-family:'Playfair Display',serif;font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:20px;display:block;}
 .serv-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:400;margin-bottom:12px;color:var(--ink);}
@@ -169,8 +164,9 @@ footer span{color:var(--gold2);}
   .hero::before{width:100%;top:50%;}
   .hero-photo{order:-1;}
   .hero-photo-frame img{height:380px;}
+  .hero-scroll{display:none;}
   .about-grid,.contacto-grid{grid-template-columns:1fr;}
-  .especialidad .esp-feature,.casos-grid{grid-template-columns:1fr;}
+  .esp-feature,.casos-grid{grid-template-columns:1fr;}
   .servicios-grid{grid-template-columns:1fr;}
   .about-stats{grid-template-columns:repeat(3,1fr);}
   footer{flex-direction:column;gap:12px;text-align:center;}
@@ -180,7 +176,6 @@ footer span{color:var(--gold2);}
 </head>
 <body>
 
-<!-- NAV -->
 <nav id="navbar">
   <div class="nav-logo">
     <span class="nav-logo-main">NS</span>
@@ -201,8 +196,8 @@ footer span{color:var(--gold2);}
       <span class="hero-eyebrow-line"></span>
       <span>Abogada Penalista · Pasto, Colombia</span>
     </div>
-    <h1>Angela<br><em>Nicole</em><br>Santacruz</h1>
-    <p class="hero-title-sub">Ibarra · Defensa Penal</p>
+    <h1><em>Nicole</em><br>Santacruz<br>Ibarra</h1>
+    <p class="hero-title-sub">Defensa Penal</p>
     <div class="hero-divider">
       <span class="hero-divider-line"></span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
@@ -210,7 +205,7 @@ footer span{color:var(--gold2);}
     </div>
     <p class="hero-desc">Su defensa merece una abogada que entienda la gravedad del momento. Estoy aquí para acompañarle, defenderle y luchar por sus derechos.</p>
     <div class="hero-actions">
-      <a href="https://wa.me/573187489105" class="btn-dark" target="_blank">
+      <a href="https://wa.me/573187489105?text=Hola%20Dra.%20Nicole%2C%20necesito%20asesor%C3%ADa%20legal." class="btn-dark" target="_blank">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Consulta Gratuita
       </a>
@@ -219,7 +214,7 @@ footer span{color:var(--gold2);}
   </div>
   <div class="hero-photo reveal-right">
     <div class="hero-photo-frame">
-      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Dra. Angela Nicole Santacruz Ibarra"/>
+      <img src="angela.jpg" alt="Dra. Nicole Santacruz Ibarra"/>
       <div class="hero-photo-badge">
         <p>Especialista en</p>
         <strong>Derecho Penal</strong>
@@ -244,7 +239,7 @@ footer span{color:var(--gold2);}
         <h2 class="section-title">Una abogada que<br><em>escucha primero</em></h2>
       </div>
       <blockquote class="about-quote">"Cada caso es una historia humana que merece ser contada con rigor y pasión."</blockquote>
-      <p class="about-text">Soy Angela Nicole Santacruz Ibarra, abogada penalista con sede en Pasto, Nariño. Me especializo en la defensa técnica de personas que enfrentan procesos penales, con un enfoque humano y estratégico que prioriza siempre los derechos fundamentales de mis clientes.</p>
+      <p class="about-text">Soy Nicole Santacruz Ibarra, abogada penalista con sede en Pasto, Nariño. Me especializo en la defensa técnica de personas que enfrentan procesos penales, con un enfoque humano y estratégico que prioriza siempre los derechos fundamentales de mis clientes.</p>
       <p class="about-text">Creo que acceder a una defensa legal de calidad no debería ser privilegio de pocos. Por eso trabajo con dedicación, honestidad y cercanía en cada caso que acompaño.</p>
       <div class="about-stats">
         <div class="stat">
@@ -262,7 +257,7 @@ footer span{color:var(--gold2);}
       </div>
     </div>
     <div class="about-img-wrap reveal-right">
-      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Dra. Angela Nicole"/>
+      <img src="angela.jpg" alt="Dra. Nicole Santacruz"/>
       <div class="about-img-accent"></div>
     </div>
   </div>
@@ -384,7 +379,7 @@ footer span{color:var(--gold2);}
           <div class="contact-icon">📱</div>
           <div>
             <h4>WhatsApp / Celular</h4>
-            <p>+57 318 748 91 05</p>
+            <p>318 748 91 05</p>
           </div>
         </div>
         <div class="contact-item">
@@ -402,7 +397,7 @@ footer span{color:var(--gold2);}
           </div>
         </div>
       </div>
-      <a href="https://wa.me/573187489105?text=Hola%20Dra.%20Angela%2C%20necesito%20asesor%C3%ADa%20legal." class="wa-btn" target="_blank">
+      <a href="https://wa.me/573187489105?text=Hola%20Dra.%20Nicole%2C%20necesito%20asesor%C3%ADa%20legal." class="wa-btn" target="_blank">
         <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Escribir por WhatsApp ahora
       </a>
@@ -413,45 +408,26 @@ footer span{color:var(--gold2);}
         <p style="font-family:'Playfair Display',serif;font-size:3rem;color:var(--cream);line-height:1;margin-bottom:8px;">Gratis</p>
         <p style="font-size:13px;color:rgba(245,240,232,0.5);margin-bottom:32px;font-family:'Inter',sans-serif;">Sin compromiso · Confidencial · Presencial o virtual</p>
         <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:28px;display:flex;flex-direction:column;gap:12px;">
-          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.6);font-family:'Inter',sans-serif;">
-            <span style="width:20px;height:1px;background:var(--gold2);flex-shrink:0;"></span>
-            Análisis de su situación jurídica
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.6);font-family:'Inter',sans-serif;">
-            <span style="width:20px;height:1px;background:var(--gold2);flex-shrink:0;"></span>
-            Orientación sobre sus derechos
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.6);font-family:'Inter',sans-serif;">
-            <span style="width:20px;height:1px;background:var(--gold2);flex-shrink:0;"></span>
-            Estrategia inicial de defensa
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.6);font-family:'Inter',sans-serif;">
-            <span style="width:20px;height:1px;background:var(--gold2);flex-shrink:0;"></span>
-            Total confidencialidad garantizada
-          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.6);font-family:'Inter',sans-serif;"><span style="width:20px;height:1px;background:var(--gold2);flex-shrink:0;"></span>Análisis de su situación jurídica</div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.6);font-family:'Inter',sans-serif;"><span style="width:20px;height:1px;background:var(--gold2);flex-shrink:0;"></span>Orientación sobre sus derechos</div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.6);font-family:'Inter',sans-serif;"><span style="width:20px;height:1px;background:var(--gold2);flex-shrink:0;"></span>Estrategia inicial de defensa</div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.6);font-family:'Inter',sans-serif;"><span style="width:20px;height:1px;background:var(--gold2);flex-shrink:0;"></span>Total confidencialidad garantizada</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <p>© 2025 <span>Nicole Santacruz Ibarra · Abogada</span> — Pasto, Colombia</p>
+  <p>© 2025 <span>Nicole Santacruz Ibarra · Abogada Penalista</span> — Pasto, Colombia</p>
   <div class="footer-logo">NS</div>
   <p>Diseñado por <span>tu desarrollador</span></p>
 </footer>
 
 <script>
 const nav = document.getElementById('navbar');
-window.addEventListener('scroll',()=>{
-  nav.classList.toggle('scrolled', window.scrollY > 60);
-});
-const obs = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting) e.target.classList.add('visible');
-  });
-},{threshold:0.12});
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60);});
+const obs = new IntersectionObserver((e)=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:0.12});
 document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
 </script>
 </body>
