@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
 <title>Nicole Santacruz Ibarra — Abogada Penalista</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
@@ -16,10 +16,9 @@
   --ink-light:#5a5a5a;
   --gold:#8b7355;
   --gold2:#a08860;
-  --white:#ffffff;
 }
 html{scroll-behavior:smooth;}
-body{background:var(--cream3);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.7;overflow-x:hidden;}
+body{background:var(--cream3);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.7;overflow-x:hidden;max-width:100vw;}
 ::-webkit-scrollbar{width:4px;}
 ::-webkit-scrollbar-track{background:var(--cream);}
 ::-webkit-scrollbar-thumb{background:var(--ink);}
@@ -29,11 +28,11 @@ nav{position:fixed;top:0;left:0;width:100%;z-index:999;padding:20px 6%;display:f
 nav.scrolled{background:rgba(245,240,232,0.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(26,26,26,0.08);padding:14px 6%;}
 .nav-logo{display:flex;flex-direction:column;line-height:1;}
 .nav-logo-main{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--ink);letter-spacing:2px;}
-.nav-logo-sub{font-family:'Inter',sans-serif;font-size:9px;letter-spacing:4px;color:var(--ink-light);text-transform:uppercase;margin-top:2px;}
+.nav-logo-sub{font-family:'Inter',sans-serif;font-size:9px;letter-spacing:3px;color:var(--ink-light);text-transform:uppercase;margin-top:2px;}
 .nav-links{display:flex;gap:36px;list-style:none;align-items:center;}
 .nav-links a{color:var(--ink-light);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color 0.3s;font-family:'Inter',sans-serif;}
 .nav-links a:hover{color:var(--ink);}
-.nav-cta{background:var(--ink);color:var(--cream) !important;padding:10px 22px !important;letter-spacing:2px;}
+.nav-cta{background:var(--ink);color:var(--cream) !important;padding:10px 22px !important;}
 .nav-cta:hover{background:var(--ink2) !important;color:var(--cream) !important;}
 
 /* HERO */
@@ -82,20 +81,26 @@ section{padding:100px 6%;}
 .about .section-eyebrow span{color:var(--gold2);}
 .about .section-eyebrow-line{background:var(--gold2);}
 .about .section-title{color:var(--cream);}
-.about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:center;}
-.about-quote{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,2.5vw,2rem);font-style:italic;font-weight:400;line-height:1.5;color:var(--cream2);border-left:2px solid var(--gold2);padding-left:28px;margin-bottom:36px;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-quote{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,2vw,1.6rem);font-style:italic;line-height:1.5;color:var(--cream2);border-left:2px solid var(--gold2);padding-left:28px;margin-bottom:36px;}
 .about-text{color:rgba(245,240,232,0.7);font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.8;margin-bottom:16px;}
 .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08);margin-top:48px;}
 .stat{background:var(--ink);padding:28px 20px;text-align:center;}
 .stat-num{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--gold2);display:block;line-height:1;}
 .stat-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-top:6px;font-family:'Inter',sans-serif;}
-.about-img-wrap{position:relative;}
-.about-img-wrap img{width:100%;height:500px;object-fit:cover;object-position:center top;filter:grayscale(30%) contrast(1.1);}
-.about-img-accent{position:absolute;bottom:-16px;right:-16px;width:80%;height:80%;border:1px solid rgba(201,168,76,0.3);z-index:-1;}
+
+/* LOGO en about */
+.about-logo-wrap{display:flex;align-items:center;justify-content:center;}
+.about-logo-box{border:1px solid rgba(201,168,76,0.3);padding:60px 48px;text-align:center;position:relative;}
+.about-logo-box::before{content:'';position:absolute;top:12px;left:12px;right:12px;bottom:12px;border:1px solid rgba(201,168,76,0.1);}
+.about-logo-letters{font-family:'Playfair Display',serif;font-size:100px;font-weight:600;color:rgba(245,240,232,0.08);line-height:1;letter-spacing:-4px;display:block;}
+.about-logo-name{font-family:'Playfair Display',serif;font-size:13px;letter-spacing:6px;color:var(--gold2);text-transform:uppercase;display:block;margin-top:8px;}
+.about-logo-title{font-family:'Inter',sans-serif;font-size:9px;letter-spacing:5px;color:rgba(245,240,232,0.3);text-transform:uppercase;display:block;margin-top:6px;}
+.about-logo-divider{width:40px;height:1px;background:var(--gold2);margin:16px auto;}
 
 /* ESPECIALIDAD */
 .especialidad{background:var(--cream3);}
-.esp-feature{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(26,26,26,0.08);margin-top:16px;}
+.esp-feature{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(26,26,26,0.08);}
 .esp-item{background:var(--cream3);padding:48px 40px;position:relative;overflow:hidden;transition:background 0.4s;}
 .esp-item:hover{background:var(--ink);}
 .esp-item:hover *{color:var(--cream) !important;}
@@ -121,7 +126,6 @@ section{padding:100px 6%;}
 .caso-card{background:var(--cream3);padding:40px 32px;transition:background 0.3s;}
 .caso-card:hover{background:var(--ink2);}
 .caso-card:hover *{color:var(--cream) !important;}
-.caso-card:hover .caso-tag{background:rgba(255,255,255,0.1) !important;color:var(--cream) !important;}
 .caso-tag{display:inline-block;background:rgba(26,26,26,0.07);color:var(--gold);font-size:9px;letter-spacing:3px;padding:5px 12px;font-family:'Inter',sans-serif;text-transform:uppercase;margin-bottom:18px;transition:all 0.3s;}
 .caso-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;margin-bottom:10px;color:var(--ink);transition:color 0.3s;}
 .caso-card p{font-size:13px;color:var(--ink-light);line-height:1.7;transition:color 0.3s;}
@@ -134,9 +138,9 @@ section{padding:100px 6%;}
 .contacto .section-title{color:var(--cream);}
 .contacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
 .contact-intro{font-family:'Cormorant Garamond',serif;font-size:18px;color:rgba(245,240,232,0.65);line-height:1.8;margin-bottom:40px;}
-.contact-items{display:flex;flex-direction:column;gap:20px;}
-.contact-item{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid rgba(255,255,255,0.07);transition:border-color 0.3s;}
-.contact-item:hover{border-color:rgba(255,255,255,0.2);}
+.contact-items{display:flex;flex-direction:column;gap:16px;}
+.contact-item{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid rgba(255,255,255,0.07);transition:all 0.3s;text-decoration:none;}
+.contact-item:hover{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.03);}
 .contact-icon{width:40px;height:40px;border:1px solid rgba(245,240,232,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
 .contact-item h4{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-bottom:3px;font-family:'Inter',sans-serif;}
 .contact-item p{font-size:14px;color:var(--cream);}
@@ -144,9 +148,18 @@ section{padding:100px 6%;}
 .wa-btn:hover{background:#1fb958;transform:translateY(-2px);}
 .wa-icon{width:20px;height:20px;fill:white;}
 
+/* CONTACTO CARD */
+.contact-card{border:1px solid rgba(255,255,255,0.08);padding:48px 40px;}
+.contact-card-label{font-family:'Playfair Display',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold2);margin-bottom:24px;display:block;}
+.contact-card-price{font-family:'Playfair Display',serif;font-size:3rem;color:var(--cream);line-height:1;margin-bottom:8px;}
+.contact-card-sub{font-size:13px;color:rgba(245,240,232,0.5);margin-bottom:32px;font-family:'Inter',sans-serif;}
+.contact-card-list{border-top:1px solid rgba(255,255,255,0.08);padding-top:28px;display:flex;flex-direction:column;gap:12px;}
+.contact-card-item{display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.6);font-family:'Inter',sans-serif;}
+.contact-card-item span{width:20px;height:1px;background:var(--gold2);flex-shrink:0;}
+
 /* FLOATING WA */
 .wa-float{position:fixed;bottom:28px;right:28px;z-index:9999;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:all 0.3s;text-decoration:none;}
-.wa-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.5);}
+.wa-float:hover{transform:scale(1.1);}
 .wa-float svg{width:28px;height:28px;fill:white;}
 .wa-float-pulse{position:absolute;width:100%;height:100%;border-radius:50%;background:rgba(37,211,102,0.4);animation:pulse 2s ease-out infinite;}
 @keyframes pulse{0%{transform:scale(1);opacity:1;}100%{transform:scale(1.6);opacity:0;}}
@@ -165,19 +178,54 @@ footer span{color:var(--gold2);}
 .reveal-right{opacity:0;transform:translateX(30px);transition:opacity 0.8s ease,transform 0.8s ease;}
 .reveal-right.visible{opacity:1;transform:translateX(0);}
 
-/* RESPONSIVE */
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr;padding-top:120px;}
-  .hero::before{width:100%;top:50%;}
-  .hero-photo{order:-1;}
-  .hero-photo-frame img{height:380px;}
-  .hero-scroll{display:none;}
-  .about-grid,.contacto-grid{grid-template-columns:1fr;}
-  .esp-feature,.casos-grid{grid-template-columns:1fr;}
-  .servicios-grid{grid-template-columns:1fr;}
-  .about-stats{grid-template-columns:repeat(3,1fr);}
-  footer{flex-direction:column;gap:12px;text-align:center;}
+/* ===== RESPONSIVE MÓVIL ===== */
+@media(max-width:768px){
+  body{overflow-x:hidden;}
+
+  /* NAV */
   .nav-links{display:none;}
+  nav{padding:16px 5%;}
+
+  /* HERO */
+  .hero{grid-template-columns:1fr;padding:90px 5% 50px;gap:32px;}
+  .hero::before{width:100%;top:55%;}
+  .hero-photo{order:-1;}
+  .hero-photo-frame img{height:300px;object-position:center top;}
+  .hero-photo-badge{bottom:-12px;left:-8px;padding:14px 16px;min-width:130px;}
+  .hero-photo-badge strong{font-size:14px;}
+  .hero-scroll{display:none;}
+  .hero-actions{flex-direction:column;}
+  .btn-dark,.btn-ghost{width:100%;justify-content:center;}
+
+  /* ABOUT */
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .about-logo-box{padding:40px 32px;}
+  .about-logo-letters{font-size:72px;}
+  .about-stats{grid-template-columns:repeat(3,1fr);}
+  .stat{padding:20px 10px;}
+  .stat-num{font-size:1.8rem;}
+  .stat-label{font-size:8px;letter-spacing:1px;}
+
+  /* ESPECIALIDAD */
+  .esp-feature{grid-template-columns:1fr;}
+  .esp-item{padding:32px 24px;}
+
+  /* SERVICIOS */
+  .servicios-grid{grid-template-columns:1fr;}
+
+  /* CASOS */
+  .casos-grid{grid-template-columns:1fr;}
+
+  /* CONTACTO */
+  .contacto-grid{grid-template-columns:1fr;gap:40px;}
+  .contact-card{padding:32px 24px;}
+  .contact-card-price{font-size:2.2rem;}
+
+  /* FOOTER */
+  footer{flex-direction:column;gap:12px;text-align:center;}
+
+  /* SECTIONS */
+  section{padding:70px 5%;}
 }
 </style>
 </head>
@@ -186,7 +234,7 @@ footer span{color:var(--gold2);}
 <nav id="navbar">
   <div class="nav-logo">
     <span class="nav-logo-main">NS</span>
-    <span class="nav-logo-sub">Santacruz Ibarra</span>
+    <span class="nav-logo-sub">Nicole Santacruz</span>
   </div>
   <ul class="nav-links">
     <li><a href="#sobre-mi">Sobre mí</a></li>
@@ -249,23 +297,18 @@ footer span{color:var(--gold2);}
       <p class="about-text">Soy Nicole Santacruz Ibarra, abogada penalista con sede en Pasto, Nariño. Me especializo en la defensa técnica de personas que enfrentan procesos penales, con un enfoque humano y estratégico que prioriza siempre los derechos fundamentales de mis clientes.</p>
       <p class="about-text">Creo que acceder a una defensa legal de calidad no debería ser privilegio de pocos. Por eso trabajo con dedicación, honestidad y cercanía en cada caso que acompaño.</p>
       <div class="about-stats">
-        <div class="stat">
-          <span class="stat-num">100%</span>
-          <span class="stat-label">Compromiso</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">∞</span>
-          <span class="stat-label">Dedicación</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">1ª</span>
-          <span class="stat-label">Consulta gratis</span>
-        </div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Compromiso</span></div>
+        <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Dedicación</span></div>
+        <div class="stat"><span class="stat-num">1ª</span><span class="stat-label">Consulta gratis</span></div>
       </div>
     </div>
-    <div class="about-img-wrap reveal-right">
-      <img src="angela.jpeg" alt="Dra. Nicole Santacruz"/>
-      <div class="about-img-accent"></div>
+    <div class="about-logo-wrap reveal-right">
+      <div class="about-logo-box">
+        <span class="about-logo-letters">NS</span>
+        <div class="about-logo-divider"></div>
+        <span class="about-logo-name">Nicole Santacruz</span>
+        <span class="about-logo-title">Abogada Penalista</span>
+      </div>
     </div>
   </div>
 </section>
@@ -281,30 +324,10 @@ footer span{color:var(--gold2);}
     <h2 class="section-title">Especialista en<br><em>Derecho Penal</em></h2>
   </div>
   <div class="esp-feature">
-    <div class="esp-item reveal">
-      <span class="esp-num">01</span>
-      <div class="esp-icon-line"></div>
-      <h3>Defensa en Procesos Penales</h3>
-      <p>Representación técnica ante la Fiscalía General de la Nación, juzgados penales y tribunales. Análisis exhaustivo del expediente y construcción de estrategias de defensa sólidas desde la primera audiencia.</p>
-    </div>
-    <div class="esp-item reveal">
-      <span class="esp-num">02</span>
-      <div class="esp-icon-line"></div>
-      <h3>Protección de Garantías Fundamentales</h3>
-      <p>Defensa activa de los derechos del procesado en todas las etapas: indagación, investigación, juicio oral. Garantizo que ningún derecho fundamental sea vulnerado durante el proceso penal.</p>
-    </div>
-    <div class="esp-item reveal">
-      <span class="esp-num">03</span>
-      <div class="esp-icon-line"></div>
-      <h3>Medidas de Aseguramiento</h3>
-      <p>Audiencias de imposición, modificación y sustitución de medidas de aseguramiento. Argumentación jurídica especializada para obtener las condiciones más favorables para el cliente.</p>
-    </div>
-    <div class="esp-item reveal">
-      <span class="esp-num">04</span>
-      <div class="esp-icon-line"></div>
-      <h3>Preacuerdos y Negociaciones</h3>
-      <p>Negociación estratégica con la Fiscalía para obtener preacuerdos favorables, rebajas de pena y salidas alternas al juicio oral cuando resulten más beneficiosas para el cliente.</p>
-    </div>
+    <div class="esp-item reveal"><span class="esp-num">01</span><div class="esp-icon-line"></div><h3>Defensa en Procesos Penales</h3><p>Representación técnica ante la Fiscalía General de la Nación, juzgados penales y tribunales. Análisis exhaustivo del expediente y construcción de estrategias de defensa sólidas desde la primera audiencia.</p></div>
+    <div class="esp-item reveal"><span class="esp-num">02</span><div class="esp-icon-line"></div><h3>Protección de Garantías Fundamentales</h3><p>Defensa activa de los derechos del procesado en todas las etapas: indagación, investigación, juicio oral. Garantizo que ningún derecho fundamental sea vulnerado durante el proceso penal.</p></div>
+    <div class="esp-item reveal"><span class="esp-num">03</span><div class="esp-icon-line"></div><h3>Medidas de Aseguramiento</h3><p>Audiencias de imposición, modificación y sustitución de medidas de aseguramiento. Argumentación jurídica especializada para obtener las condiciones más favorables para el cliente.</p></div>
+    <div class="esp-item reveal"><span class="esp-num">04</span><div class="esp-icon-line"></div><h3>Preacuerdos y Negociaciones</h3><p>Negociación estratégica con la Fiscalía para obtener preacuerdos favorables, rebajas de pena y salidas alternas al juicio oral cuando resulten más beneficiosas para el cliente.</p></div>
   </div>
 </section>
 
@@ -312,28 +335,14 @@ footer span{color:var(--gold2);}
 <section class="servicios" id="servicios">
   <div class="section-header center reveal">
     <div class="section-eyebrow center">
-      <span class="section-eyebrow-line"></span>
-      <span>Lo que ofrezco</span>
-      <span class="section-eyebrow-line"></span>
+      <span class="section-eyebrow-line"></span><span>Lo que ofrezco</span><span class="section-eyebrow-line"></span>
     </div>
     <h2 class="section-title">Servicios <em>Legales</em></h2>
   </div>
   <div class="servicios-grid">
-    <div class="serv-card reveal">
-      <span class="serv-num">— 01</span>
-      <h3>Asesoramiento Legal</h3>
-      <p>Consultas personalizadas para orientarle sobre su situación jurídica. Analizamos juntos su caso, sus derechos y las alternativas disponibles antes de tomar cualquier decisión.</p>
-    </div>
-    <div class="serv-card reveal">
-      <span class="serv-num">— 02</span>
-      <h3>Acompañamiento Legal</h3>
-      <p>Presencia y apoyo continuo en cada audiencia, diligencia y etapa del proceso. No estará solo. Cuento con usted desde el primer día hasta la resolución de su caso.</p>
-    </div>
-    <div class="serv-card reveal">
-      <span class="serv-num">— 03</span>
-      <h3>Defensa Legal</h3>
-      <p>Defensa técnica y estratégica ante cualquier instancia judicial. Construimos juntos los argumentos más sólidos para proteger su libertad y sus derechos fundamentales.</p>
-    </div>
+    <div class="serv-card reveal"><span class="serv-num">— 01</span><h3>Asesoramiento Legal</h3><p>Consultas personalizadas para orientarle sobre su situación jurídica. Analizamos juntos su caso, sus derechos y las alternativas disponibles antes de tomar cualquier decisión.</p></div>
+    <div class="serv-card reveal"><span class="serv-num">— 02</span><h3>Acompañamiento Legal</h3><p>Presencia y apoyo continuo en cada audiencia, diligencia y etapa del proceso. No estará solo. Cuento con usted desde el primer día hasta la resolución de su caso.</p></div>
+    <div class="serv-card reveal"><span class="serv-num">— 03</span><h3>Defensa Legal</h3><p>Defensa técnica y estratégica ante cualquier instancia judicial. Construimos juntos los argumentos más sólidos para proteger su libertad y sus derechos fundamentales.</p></div>
   </div>
 </section>
 
@@ -341,31 +350,14 @@ footer span{color:var(--gold2);}
 <section class="casos" id="casos">
   <div class="section-header center reveal">
     <div class="section-eyebrow center">
-      <span class="section-eyebrow-line"></span>
-      <span>Resultados</span>
-      <span class="section-eyebrow-line"></span>
+      <span class="section-eyebrow-line"></span><span>Resultados</span><span class="section-eyebrow-line"></span>
     </div>
     <h2 class="section-title">Casos de <em>Éxito</em></h2>
   </div>
   <div class="casos-grid">
-    <div class="caso-card reveal">
-      <span class="caso-tag">Derecho Penal</span>
-      <h3>Preclusión de Investigación</h3>
-      <p>Defensa exitosa que resultó en preclusión por ausencia de tipicidad. El cliente fue completamente exonerado de los cargos imputados por la Fiscalía.</p>
-      <p class="caso-result">→ Cliente exonerado</p>
-    </div>
-    <div class="caso-card reveal">
-      <span class="caso-tag">Medida de Aseguramiento</span>
-      <h3>Sustitución de Detención</h3>
-      <p>Logro de sustitución de medida de aseguramiento intramural por detención domiciliaria mediante argumentación jurídica de fondo ante el juez de garantías.</p>
-      <p class="caso-result">→ Libertad domiciliaria obtenida</p>
-    </div>
-    <div class="caso-card reveal">
-      <span class="caso-tag">Juicio Oral</span>
-      <h3>Absolución en Juicio</h3>
-      <p>Representación en juicio oral con resultado absolutorio. Desvirtuación de la hipótesis acusatoria de la Fiscalía mediante contrainterrogatorio y prueba de descargo.</p>
-      <p class="caso-result">→ Sentencia absolutoria</p>
-    </div>
+    <div class="caso-card reveal"><span class="caso-tag">Derecho Penal</span><h3>Preclusión de Investigación</h3><p>Defensa exitosa que resultó en preclusión por ausencia de tipicidad. El cliente fue completamente exonerado de los cargos imputados por la Fiscalía.</p><p class="caso-result">→ Cliente exonerado</p></div>
+    <div class="caso-card reveal"><span class="caso-tag">Medida de Aseguramiento</span><h3>Sustitución de Detención</h3><p>Logro de sustitución de medida de aseguramiento intramural por detención domiciliaria mediante argumentación jurídica de fondo ante el juez de garantías.</p><p class="caso-result">→ Libertad domiciliaria obtenida</p></div>
+    <div class="caso-card reveal"><span class="caso-tag">Juicio Oral</span><h3>Absolución en Juicio</h3><p>Representación en juicio oral con resultado absolutorio. Desvirtuación de la hipótesis acusatoria de la Fiscalía mediante contrainterrogatorio y prueba de descargo.</p><p class="caso-result">→ Sentencia absolutoria</p></div>
   </div>
 </section>
 
@@ -375,33 +367,23 @@ footer span{color:var(--gold2);}
     <div class="reveal-left">
       <div class="section-header">
         <div class="section-eyebrow">
-          <span class="section-eyebrow-line"></span>
-          <span>Hablemos</span>
+          <span class="section-eyebrow-line"></span><span>Hablemos</span>
         </div>
         <h2 class="section-title">¿Necesita una<br><em>defensa sólida?</em></h2>
       </div>
       <p class="contact-intro">El momento en que enfrenta un proceso penal es crítico. No espere. Contácteme hoy y reciba orientación profesional desde el primer día, con total confidencialidad.</p>
       <div class="contact-items">
-        <div class="contact-item">
+        <a href="https://wa.me/573187489103?text=Hola%20Dra.%20Nicole%2C%20necesito%20asesor%C3%ADa%20legal." class="contact-item" target="_blank">
           <div class="contact-icon">📱</div>
-          <div>
-            <h4>WhatsApp / Celular</h4>
-            <p>318 748 91 05</p>
-          </div>
-        </div>
-        <div class="contact-item">
+          <div><h4>WhatsApp / Celular</h4><p>318 748 91 03</p></div>
+        </a>
+        <a href="mailto:nicolesantacruz957@gmail.com" class="contact-item">
           <div class="contact-icon">✉️</div>
-          <div>
-            <h4>Correo electrónico</h4>
-            <p>nicolesantacruz957@gmail.com</p>
-          </div>
-        </div>
-        <div class="contact-item">
+          <div><h4>Correo electrónico</h4><p>nicolesantacruz957@gmail.com</p></div>
+        </a>
+        <div class="contact-item" style="cursor:default;">
           <div class="contact-icon">📍</div>
-          <div>
-            <h4>Ubicación</h4>
-            <p>Pasto, Nariño — Colombia</p>
-          </div>
+          <div><h4>Ubicación</h4><p>Pasto, Nariño — Colombia</p></div>
         </div>
       </div>
       <a href="https://wa.me/573187489103?text=Hola%20Dra.%20Nicole%2C%20necesito%20asesor%C3%ADa%20legal." class="wa-btn" target="_blank">
@@ -409,22 +391,23 @@ footer span{color:var(--gold2);}
         Escribir por WhatsApp ahora
       </a>
     </div>
-    <div class="reveal-right" style="display:flex;flex-direction:column;justify-content:center;">
-      <div style="border:1px solid rgba(255,255,255,0.08);padding:48px 40px;">
-        <p style="font-family:'Playfair Display',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold2);margin-bottom:24px;">Primera consulta</p>
-        <p style="font-family:'Playfair Display',serif;font-size:3rem;color:var(--cream);line-height:1;margin-bottom:8px;">Gratis</p>
-        <p style="font-size:13px;color:rgba(245,240,232,0.5);margin-bottom:32px;font-family:'Inter',sans-serif;">Sin compromiso · Confidencial · Presencial o virtual</p>
-        <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:28px;display:flex;flex-direction:column;gap:12px;">
-          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.6);font-family:'Inter',sans-serif;"><span style="width:20px;height:1px;background:var(--gold2);flex-shrink:0;"></span>Análisis de su situación jurídica</div>
-          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.6);font-family:'Inter',sans-serif;"><span style="width:20px;height:1px;background:var(--gold2);flex-shrink:0;"></span>Orientación sobre sus derechos</div>
-          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.6);font-family:'Inter',sans-serif;"><span style="width:20px;height:1px;background:var(--gold2);flex-shrink:0;"></span>Estrategia inicial de defensa</div>
-          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.6);font-family:'Inter',sans-serif;"><span style="width:20px;height:1px;background:var(--gold2);flex-shrink:0;"></span>Total confidencialidad garantizada</div>
+    <div class="reveal-right" style="display:flex;align-items:center;">
+      <div class="contact-card" style="width:100%;">
+        <span class="contact-card-label">Primera consulta</span>
+        <p class="contact-card-price">Gratis</p>
+        <p class="contact-card-sub">Sin compromiso · Confidencial · Presencial o virtual</p>
+        <div class="contact-card-list">
+          <div class="contact-card-item"><span></span>Análisis de su situación jurídica</div>
+          <div class="contact-card-item"><span></span>Orientación sobre sus derechos</div>
+          <div class="contact-card-item"><span></span>Estrategia inicial de defensa</div>
+          <div class="contact-card-item"><span></span>Total confidencialidad garantizada</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- FLOATING WA -->
 <a href="https://wa.me/573187489103?text=Hola%20Dra.%20Nicole%2C%20necesito%20asesor%C3%ADa%20legal." class="wa-float" target="_blank">
   <div class="wa-float-pulse"></div>
   <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -437,9 +420,9 @@ footer span{color:var(--gold2);}
 </footer>
 
 <script>
-const nav = document.getElementById('navbar');
+const nav=document.getElementById('navbar');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60);});
-const obs = new IntersectionObserver((e)=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:0.12});
+const obs=new IntersectionObserver((e)=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:0.1});
 document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
 </script>
 </body>
